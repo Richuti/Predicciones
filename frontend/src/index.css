@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-surface text-slate-100;
+  }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-surface; }
+  ::-webkit-scrollbar-thumb { @apply bg-surface-border rounded-full; }
+}
+
+@layer components {
+  .card {
+    @apply bg-surface-card border border-surface-border rounded-xl p-4;
+  }
+  .badge-yes {
+    @apply inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold
+           bg-emerald-900/60 text-emerald-300 border border-emerald-800;
+  }
+  .badge-no {
+    @apply inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold
+           bg-red-900/60 text-red-300 border border-red-800;
+  }
+  .badge-neutral {
+    @apply inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold
+           bg-slate-700 text-slate-300;
+  }
+}
