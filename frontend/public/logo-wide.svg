@@ -1,0 +1,49 @@
+<svg width="400" height="88" viewBox="0 0 400 88" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+    <linearGradient id="text-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#c084fc"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="1.2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Icon background -->
+  <rect x="0" y="4" width="80" height="80" rx="18" fill="url(#bg)"/>
+
+  <!-- ♯ symbol scaled to 80x80 box -->
+  <!-- Left vertical bar -->
+  <line x1="26" y1="18" x2="24.5" y2="70"
+    stroke="white" stroke-width="6" stroke-linecap="round" filter="url(#glow)"/>
+  <!-- Right vertical bar -->
+  <line x1="54" y1="18" x2="52.5" y2="70"
+    stroke="white" stroke-width="6" stroke-linecap="round" filter="url(#glow)"/>
+  <!-- Top horizontal bar -->
+  <line x1="16" y1="37" x2="64" y2="36"
+    stroke="white" stroke-width="6" stroke-linecap="round" filter="url(#glow)"/>
+  <!-- Bottom: ascending trend line -->
+  <polyline points="16,55 29,55 38,45 64,45"
+    stroke="white" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"
+    fill="none" filter="url(#glow)"/>
+
+  <!-- Wordmark -->
+  <text x="100" y="48"
+    font-family="Inter, system-ui, -apple-system, sans-serif"
+    font-size="32" font-weight="800"
+    fill="white" letter-spacing="-1">SHARPS</text>
+
+  <!-- Subtitle -->
+  <text x="101" y="66"
+    font-family="Inter, system-ui, -apple-system, sans-serif"
+    font-size="10" font-weight="500"
+    fill="#64748b" letter-spacing="3">SPORTS · POLYMARKET</text>
+</svg>

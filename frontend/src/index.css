@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { @apply antialiased; }
+
+  body {
+    @apply bg-surface text-slate-100 font-sans;
+    background-image: radial-gradient(
+      ellipse 90% 55% at 50% -5%,
+      rgba(99, 102, 241, 0.13) 0%,
+      transparent 55%
+    );
+    min-height: 100vh;
+  }
+
+  ::-webkit-scrollbar        { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track  { background: transparent; }
+  ::-webkit-scrollbar-thumb  { @apply bg-surface-glow rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-slate-500; }
+  * { scrollbar-width: thin; scrollbar-color: #30363d transparent; }
+}
+
+@layer components {
+
+  /* ─── Cards ──────────────────────────────────── */
+  .card {
+    @apply rounded-2xl border border-surface-border shadow-card;
+    background: linear-gradient(155deg, #0d1117 0%, #0b1020 100%);
+  }
+  .card-p { @apply card p-5; }
+  .card-interactive {
+    @apply card-p transition-all duration-200
+           hover:border-brand/25 hover:shadow-card-lg hover:-translate-y-px
+           cursor-pointer;
+  }
+
+  /* ─── Badges ──────────────────────────────────── */
+  .badge-yes {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full
+           text-xs font-bold tracking-wide
+           bg-emerald-500/10 text-emerald-400 border border-emerald-500/20;
+  }
+  .badge-no {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full
+           text-xs font-bold tracking-wide
+           bg-red-500/10 text-red-400 border border-red-500/20;
+  }
+  .badge-neutral {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full
+           text-xs font-bold tracking-wide
+           bg-slate-700/50 text-slate-300 border border-slate-600/30;
+  }
+
+  /* ─── Buttons ─────────────────────────────────── */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-xl
+           text-sm font-semibold text-white
+           bg-brand hover:bg-brand-light
+           border border-brand/40
+           hover:shadow-brand
+           disabled:opacity-40 disabled:cursor-not-allowed
+           transition-all duration-150;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-xl
+           text-sm font-semibold text-slate-400
+           border border-surface-border
+           hover:text-white hover:bg-surface-hover hover:border-surface-glow
+           disabled:opacity-40 disabled:cursor-not-allowed
+           transition-all duration-150;
+  }
+  .btn-bet {
+    @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg
+           text-xs font-bold text-brand-light
+           bg-brand/10 hover:bg-brand/20
+           border border-brand/20 hover:border-brand/40
+           transition-all duration-150 whitespace-nowrap;
+  }
+
+  /* ─── Skeleton ────────────────────────────────── */
+  .skeleton {
+    @apply animate-shimmer rounded-xl;
+    background: linear-gradient(90deg, #161b22 25%, #1c2230 50%, #161b22 75%);
+    background-size: 400px 100%;
+  }
+}
+
+@layer utilities {
+  .tabular      { font-variant-numeric: tabular-nums; }
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #818cf8 0%, #a78bfa 100%);
+  }
+}

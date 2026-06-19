@@ -1,0 +1,18 @@
+@"
+# Node / frontend
+frontend/node_modules/
+frontend/dist/
+
+# Python
+__pycache__/
+*.pyc
+venv/
+env/
+.env
+
+# Base de datos
+*.db
+
+# Editor
+.vscode/
+"@ | Out-File -Encoding utf8 .gitignore
